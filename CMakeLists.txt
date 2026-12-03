@@ -1,11 +1,14 @@
 cmake_minimum_required(VERSION 3.16)
-project(KDTreePractical LANGUAGES CXX)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+project(Variant11_KDTree LANGUAGES CXX)
 
 find_package(Boost REQUIRED)
 
-add_executable(kdtree lab1.cpp)
+add_executable(kdtree
+    main.cpp
+    Parser.cpp
+    KDTree.cpp
+    SetManager.cpp
+)
 
-target_link_libraries(kdtree PRIVATE Boost::boost)
+target_compile_features(kdtree PRIVATE cxx_std_17)
+target_include_directories(kdtree PRIVATE ${Boost_INCLUDE_DIRS})
